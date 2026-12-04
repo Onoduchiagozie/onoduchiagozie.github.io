@@ -450,7 +450,7 @@ footer { background: var(--ink-soft); color: rgba(255,255,255,0.3); text-align: 
           <div class="highlight-item"><span>Implemented an automated email reminder system (.NET background services / scheduled cron jobs) for subscription expiry, plus <strong>NPS</strong> feedback-collection logic</span></div>
           <div class="highlight-item"><span>Owned the <strong>Admin Module</strong> for the OSCHOT School Management System — role-based access control (RBAC), course management, and a full audit-trail system logging every administrative change</span></div>
           <div class="highlight-item"><span>Diagnosed and resolved SQL Server data-integrity issues, tracing malformed queries and inconsistent schemas back to root cause across production endpoints</span></div>
-          <div class="highlight-item"><span>Authored complex <strong>LINQ</strong> query logic for the OGITECH institutional e-Voting platform</span></div>
+          <div class="highlight-item"><span><a id="ogitech" href="#ogitech">OGITECH e-Voting</a> — authored <strong>LINQ</strong> query logic for the OGITECH institutional e-Voting platform</span></div>
         </div>
         <div class="exp-tech">
           <span class="tech-tag">C#</span>
@@ -584,7 +584,7 @@ footer { background: var(--ink-soft); color: rgba(255,255,255,0.3); text-align: 
     <div class="career-track active-ai reveal reveal-delay-2">
       <div class="career-label">Active — AI</div>
       <h3>Applied AI Engineering</h3>
-      <p>I design and build AI applications from the search pipeline to the interface. My flagship project is a Warhammer 40,000 lore app that helps fans investigate questions and rediscover scenes, with references back to the books.</p>
+      <p>My applied AI work spans document search, retrieval, and the interfaces people use to explore results. In <a href="#project-10">Warhammer RAG Universe</a>, readers can ask a lore question, find a scene, and trace the answer back to the books.</p>
      </div>
     <!-- <div class="career-track learning reveal reveal-delay-3">
       <div class="career-label">In Progress — MSc</div>
@@ -793,7 +793,7 @@ const PROJECTS = [
       'Designed around a real, recurring problem faced by vehicle owners in Nigeria and beyond',
     ],
     tech: ['React Native', 'Expo', 'JavaScript', 'OCR', 'e-Mail Notification'],
-    link: 'https://expo.dev/accounts/onodu/projects/reminderdemo',
+    link: 'https://oops-hong-nights-tel.trycloudflare.com/web',
     status: 'Project'
   }
 ];
@@ -819,7 +819,7 @@ function renderProjects(cat) {
       <div class="${cardClass}" data-id="${p.id}">
         ${cardTop}
         <div class="project-card-body">
-          <h3>${p.name}</h3>
+          <h3><a href="#project-${p.id}">${p.name}</a></h3>
           <p>${p.shortDesc}</p>
         </div>
         <div class="project-card-footer">
@@ -897,6 +897,7 @@ function openModal(id) {
 }
 
 function closeModal() {
+  if (location.hash.startsWith("#project-")) history.replaceState(null, "", location.pathname + location.search);
   document.getElementById('modal-overlay').classList.remove('open');
   document.body.style.overflow = '';
 }
@@ -923,6 +924,12 @@ const observer = new IntersectionObserver((entries) => {
 reveals.forEach(el => observer.observe(el));
 
 renderProjects('all');
+function openLinkedProject() {
+  const match = location.hash.match(/^#project-(\d+)$/);
+  if (match) openModal(Number(match[1]));
+}
+window.addEventListener('hashchange', openLinkedProject);
+openLinkedProject();
 </script>
 </body>
 </html>
